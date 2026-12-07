@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="design.css?v=9" />
   <script>
     (function () {
       var saved = localStorage.getItem('jdkcube-theme');
@@ -25,23 +26,25 @@
   <a class="dragons-back" href="https://judokacube.github.io">← main site</a>
 
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark mode">
-    <span class="theme-icon theme-icon-moon">🌙</span>
-    <span class="theme-icon theme-icon-sun">☀️</span>
+    <span class="theme-icon theme-icon-moon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></span>
+    <span class="theme-icon theme-icon-sun"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
   </button>
 
   <main class="dragons-page">
 
     <header class="dragons-hero fade-in">
+      <div class="hero-copy">
       <img class="dragons-logo" src="assets/logo.png" alt="Book of Dragons logo" />
       <span class="dragons-eyebrow">a collection of httyd species</span>
       <h1 class="dragons-title">Book of Dragons</h1>
       <p class="dragons-desc">most if not all species from httyd organised by classes</p>
-    </header>
+    </div>
+</header>
 
     <!-- ░░ SEARCH + FILTER BAR ░░ -->
     <div class="dragons-toolbar fade-in">
       <div class="dragons-search-row">
-        <span class="dragons-search-icon">🔍</span>
+        <span class="dragons-search-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></span>
         <input
           type="text"
           id="dragonsSearch"
@@ -52,7 +55,7 @@
         />
         <span class="dragons-search-count" id="dragonsCount"></span>
         <button class="dragons-random-btn" id="dragonsRandomBtn" type="button" title="Show me a random dragon">
-          <span class="dragons-random-icon">🎲</span> Random
+          <span class="dragons-random-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-4c1-2 2-4 4-4h3m-4-4 4 4-4 4"/></svg></span> Random
         </button>
       </div>
 
@@ -87,7 +90,7 @@
     <div class="dragons-spotlight" id="dragonsSpotlight" role="dialog" aria-modal="true" aria-label="Random dragon">
       <button class="dragons-spotlight-close" id="dragonsSpotlightClose" aria-label="Close">✕</button>
       <div class="dragons-spotlight-body" id="dragonsSpotlightBody"></div>
-      <button class="dragons-spotlight-again" id="dragonsSpotlightAgain">🎲 Roll again</button>
+      <button class="dragons-spotlight-again" id="dragonsSpotlightAgain"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-4c1-2 2-4 4-4h3m-4-4 4 4-4 4"/></svg> Roll again</button>
     </div>
   </div>
 
