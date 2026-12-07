@@ -17,10 +17,10 @@ try {
     const isLight = root.getAttribute('data-theme') === 'light';
     if (isLight) {
       root.removeAttribute('data-theme');
-      localStorage.setItem('jdkcube-theme', 'dark');
+      try { localStorage.setItem('jdkcube-theme', 'dark'); } catch (_) {}
     } else {
       root.setAttribute('data-theme', 'light');
-      localStorage.setItem('jdkcube-theme', 'light');
+      try { localStorage.setItem('jdkcube-theme', 'light'); } catch (_) {}
     }
   });
 })();
