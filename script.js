@@ -6,25 +6,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-/* ── Theme toggle (dark / light), shared storage key with the rest of the site ── */
-try {
-(function () {
-  const root   = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  if (!toggle) return;
-
-  toggle.addEventListener('click', () => {
-    const isLight = root.getAttribute('data-theme') === 'light';
-    if (isLight) {
-      root.removeAttribute('data-theme');
-      try { localStorage.setItem('jdkcube-theme', 'dark'); } catch (_) {}
-    } else {
-      root.setAttribute('data-theme', 'light');
-      try { localStorage.setItem('jdkcube-theme', 'light'); } catch (_) {}
-    }
-  });
-})();
-} catch (e) { console.error('theme toggle setup failed:', e); }
 
 
 
@@ -312,7 +293,11 @@ try {
     `;
   }
 
+  const cardCache = new Map();
+  let searchTimer;
+  let lastResults;
   function render() {
+    clearTimeout(searchTimer);
     const q = searchEl.value.trim().toLowerCase();
 
     const filtered = dragons.filter(d => {
@@ -327,6 +312,10 @@ try {
 
     if (countEl) countEl.textContent = `${filtered.length} / ${dragons.length}`;
 
+    const sorted = sortDragons(filtered);
+    const signature = sorted.map(d => d.name).join('|');
+    if (signature === lastResults) return;
+    lastResults = signature;
     if (!filtered.length) {
       gridEl.innerHTML = '';
       if (emptyEl) emptyEl.hidden = false;
@@ -334,10 +323,21 @@ try {
     }
 
     if (emptyEl) emptyEl.hidden = true;
-    gridEl.innerHTML = sortDragons(filtered).map(cardHTML).join('');
+    gridEl.replaceChildren(...sorted.map(dragon => {
+      if (!cardCache.has(dragon)) {
+        const template = document.createElement('template');
+        template.innerHTML = cardHTML(dragon);
+        cardCache.set(dragon, template.content.firstElementChild);
+      }
+      return cardCache.get(dragon);
+    }));
   }
 
-  searchEl.addEventListener('input', render);
+  searchEl.addEventListener('input', event => {
+    clearTimeout(searchTimer);
+    if (!event.isComposing) searchTimer = setTimeout(render, 100);
+  });
+  searchEl.addEventListener('compositionend', render);
 
   filterRow.addEventListener('click', (e) => {
     const chip = e.target.closest('.dragons-filter-chip');
